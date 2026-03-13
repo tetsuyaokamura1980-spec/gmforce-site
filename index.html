@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMForce株式会社 | 事業の力を、次のステージへ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d10;
+    --ink-mid: #1a1a22;
+    --ink-light: #272733;
+    --gold: #c9a84c;
+    --gold-light: #e0c47a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #f5f3ee;
+    --white-dim: rgba(245,243,238,0.55);
+    --white-faint: rgba(245,243,238,0.08);
+    --red-accent: #c84c4c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%; pointer-events: none;
+    z-index: 9999; transform: translate(-50%,-50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; top: 0; left: 0; width: 36px; height: 36px;
+    border: 1px solid var(--gold); border-radius: 50%; pointer-events: none;
+    z-index: 9998; transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    border-bottom: 1px solid var(--white-faint);
+    backdrop-filter: blur(12px);
+    background: rgba(13,13,16,0.7);
+    animation: fadeDown 0.8s ease forwards;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.22em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white-dim);
+  }
+  .nav-links a { color: inherit; text-decoration: none; transition: color 0.25s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 8px 22px; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-bg-radial {
+    position: absolute; top: 0; right: 0;
+    width: 60%; height: 80%;
+    background: radial-gradient(ellipse at top right, rgba(201,168,76,0.08) 0%, transparent 65%);
+    z-index: 0;
+  }
+  .hero-left { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.9s 0.3s ease forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 1.05; color: var(--white);
+    opacity: 0; animation: fadeUp 0.9s 0.5s ease forwards;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-sub {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300; font-size: 0.95rem; line-height: 2;
+    color: var(--white-dim); margin-top: 32px; max-width: 440px;
+    opacity: 0; animation: fadeUp 0.9s 0.7s ease forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; margin-top: 44px;
+    opacity: 0; animation: fadeUp 0.9s 0.9s ease forwards;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--ink);
+    padding: 14px 36px; font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--white-dim); color: var(--white-dim);
+    padding: 14px 36px; font-weight: 600; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    transition: border-color 0.25s, color 0.25s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--white); color: var(--white); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards;
+  }
+  .hero-visual {
+    width: 420px; height: 420px;
+    position: relative;
+  }
+  .globe-svg { width: 100%; height: 100%; }
+  .orbit { transform-origin: 50% 50%; animation: spin 20s linear infinite; }
+  .orbit2 { transform-origin: 50% 50%; animation: spin 28s linear infinite reverse; }
+  .orbit3 { transform-origin: 50% 50%; animation: spin 16s linear infinite; }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .pulse-dot { animation: pulse 2.5s ease-in-out infinite; }
+  @keyframes pulse {
+    0%,100% { opacity: 1; r: 5; }
+    50% { opacity: 0.4; r: 8; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TICKER */
+  .ticker-strip {
+    background: var(--gold);
+    padding: 12px 0; overflow: hidden;
+    white-space: nowrap; position: relative;
+  }
+  .ticker-inner {
+    display: inline-flex; animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink); font-weight: 700; padding: 0 40px;
+  }
+  .ticker-sep { color: rgba(13,13,16,0.35); }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::after {
+    content: ''; flex: 0 0 40px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: clamp(2.4rem, 4.5vw, 4rem);
+    line-height: 1.1;
+  }
+
+  /* SERVICES */
+  #services { background: var(--ink-mid); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 72px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    background: var(--ink-light); padding: 48px 40px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 0; background: var(--gold-dim);
+    transition: height 0.4s ease;
+  }
+  .service-card:hover { border-color: var(--gold); background: #1e1e28; transform: translateY(-4px); }
+  .service-card:hover::before { height: 100%; }
+  .service-num {
+    font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold);
+    margin-bottom: 28px; font-weight: 700;
+  }
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 28px;
+    color: var(--gold); opacity: 0.8;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.82rem; line-height: 1.9; color: var(--white-dim);
+  }
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+  }
+  .tag {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.3); color: var(--gold);
+    padding: 4px 10px;
+  }
+
+  /* JOURNEY */
+  #journey {
+    background: var(--ink);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+  .journey-visual {
+    position: relative;
+    height: 480px; display: flex; align-items: center;
+  }
+  .journey-line {
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  }
+  .journey-node {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .journey-node:nth-child(2) { top: 8%; }
+  .journey-node:nth-child(3) { top: 36%; }
+  .journey-node:nth-child(4) { top: 64%; }
+  .journey-node:nth-child(5) { top: 88%; }
+  .node-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--gold); background: var(--ink);
+    position: relative; z-index: 2;
+  }
+  .node-dot.active { background: var(--gold); }
+  .node-label {
+    position: absolute; left: 30px; top: -2px;
+    font-size: 0.78rem; white-space: nowrap;
+  }
+  .node-label-left {
+    position: absolute; right: 30px; top: -2px;
+    font-size: 0.78rem; white-space: nowrap; text-align: right; color: var(--white-dim);
+  }
+  .node-step {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: var(--white);
+  }
+  .node-en {
+    font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase; margin-top: 2px;
+  }
+
+  /* GLOBAL */
+  #global {
+    background: var(--ink-mid);
+    text-align: center;
+  }
+  .global-map-container {
+    position: relative; margin: 60px auto 0; max-width: 900px;
+  }
+  .world-map-svg { width: 100%; filter: drop-shadow(0 20px 60px rgba(201,168,76,0.05)); }
+  .region-cards {
+    display: flex; justify-content: center; gap: 32px; margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .region-card {
+    background: var(--ink-light); border: 1px solid rgba(201,168,76,0.2);
+    padding: 28px 36px; min-width: 220px; text-align: left;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .region-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .region-flag { font-size: 2rem; margin-bottom: 12px; }
+  .region-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+  .region-desc { font-size: 0.75rem; color: var(--white-dim); line-height: 1.7; }
+
+  /* ABOUT */
+  #about {
+    background: var(--ink);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start;
+  }
+  .about-history {
+    border-left: 2px solid var(--gold-dim); padding-left: 36px; margin-top: 48px;
+  }
+  .history-item { margin-bottom: 36px; }
+  .history-year {
+    font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 8px;
+  }
+  .history-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.88rem; line-height: 1.9; color: var(--white-dim);
+  }
+  .history-text strong { color: var(--white); font-weight: 600; }
+  .about-values { margin-top: 56px; }
+  .value-item {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 24px 0; border-bottom: 1px solid var(--white-faint);
+  }
+  .value-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.8rem;
+    font-weight: 300; color: var(--gold); opacity: 0.5;
+    line-height: 1; flex-shrink: 0; width: 60px;
+  }
+  .value-content h4 {
+    font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em;
+    margin-bottom: 8px; color: var(--white);
+  }
+  .value-content p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.8rem; line-height: 1.9; color: var(--white-dim);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink-mid);
+    text-align: center;
+  }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  .contact-info {
+    display: flex; justify-content: center; gap: 60px; margin-top: 56px;
+    flex-wrap: wrap;
+  }
+  .contact-item { text-align: left; }
+  .contact-label {
+    font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .contact-val {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem; color: var(--white); line-height: 1.6;
+  }
+  .contact-cta-wrap { margin-top: 56px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); padding: 36px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--white-faint);
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    letter-spacing: 0.2em; font-size: 0.9rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.65rem; color: var(--white-dim); letter-spacing: 0.1em;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-right { display: none; }
+    section { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; gap: 24px; }
+    #journey { grid-template-columns: 1fr; }
+    .journey-visual { display: none; }
+    #about { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GM<span>Force</span> 株式会社</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#global">Global</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-radial"></div>
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">GMForce株式会社 — Tokyo & North America</p>
+    <h1 class="hero-title">
+      事業の力を、<br>
+      <em>次のステージ</em>へ。
+    </h1>
+    <p class="hero-sub">
+      マーケティングから事業開発、アプリ開発まで。<br>
+      プロトタイピングからPMFまでの全行程を、<br>
+      日本国内と北米の両市場で支援します。
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">サービスを見る</a>
+      <a href="#about" class="btn-ghost">私たちについて</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <svg class="globe-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="sphere" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#272733"/>
+            <stop offset="100%" stop-color="#0d0d10"/>
+          </radialGradient>
+        </defs>
+        <!-- Glow -->
+        <circle cx="210" cy="210" r="200" fill="url(#glow)"/>
+        <!-- Globe body -->
+        <circle cx="210" cy="210" r="150" fill="url(#sphere)" stroke="#c9a84c" stroke-width="0.5" stroke-opacity="0.4"/>
+        <!-- Latitude lines -->
+        <ellipse cx="210" cy="210" rx="150" ry="30" fill="none" stroke="#c9a84c" stroke-width="0.4" stroke-opacity="0.25"/>
+        <ellipse cx="210" cy="210" rx="150" ry="75" fill="none" stroke="#c9a84c" stroke-width="0.4" stroke-opacity="0.25"/>
+        <ellipse cx="210" cy="175" rx="130" ry="22" fill="none" stroke="#c9a84c" stroke-width="0.35" stroke-opacity="0.2"/>
+        <ellipse cx="210" cy="245" rx="130" ry="22" fill="none" stroke="#c9a84c" stroke-width="0.35" stroke-opacity="0.2"/>
+        <!-- Meridian lines -->
+        <ellipse cx="210" cy="210" rx="1" ry="150" fill="none" stroke="#c9a84c" stroke-width="0.4" stroke-opacity="0.2"/>
+        <ellipse cx="210" cy="210" rx="75" ry="150" fill="none" stroke="#c9a84c" stroke-width="0.4" stroke-opacity="0.2"/>
+        <ellipse cx="210" cy="210" rx="110" ry="150" fill="none" stroke="#c9a84c" stroke-width="0.3" stroke-opacity="0.15"/>
+        <!-- Tokyo dot -->
+        <circle cx="275" cy="178" r="6" fill="#c9a84c" class="pulse-dot"/>
+        <circle cx="275" cy="178" r="20" fill="none" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.3" class="pulse-dot"/>
+        <text x="285" y="175" font-family="Syne" font-size="9" fill="#c9a84c" letter-spacing="1">TOKYO</text>
+        <!-- North America dot -->
+        <circle cx="130" cy="185" r="6" fill="#e0c47a" class="pulse-dot" style="animation-delay:1s"/>
+        <circle cx="130" cy="185" r="20" fill="none" stroke="#e0c47a" stroke-width="0.8" stroke-opacity="0.3" class="pulse-dot" style="animation-delay:1s"/>
+        <text x="60" y="182" font-family="Syne" font-size="8" fill="#e0c47a" letter-spacing="1">N.AMERICA</text>
+        <!-- Connection arc -->
+        <path d="M 130 185 Q 210 120 275 178" fill="none" stroke="#c9a84c" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="6 4"/>
+
+        <!-- Orbiting rings -->
+        <g class="orbit">
+          <ellipse cx="210" cy="210" rx="180" ry="40" fill="none" stroke="#c9a84c" stroke-width="0.5" stroke-opacity="0.2" transform="rotate(-25 210 210)"/>
+          <circle cx="390" cy="210" r="4" fill="#c9a84c" opacity="0.6" transform="rotate(-25 210 210)"/>
+        </g>
+        <g class="orbit2">
+          <ellipse cx="210" cy="210" rx="195" ry="35" fill="none" stroke="#e0c47a" stroke-width="0.4" stroke-opacity="0.15" transform="rotate(50 210 210)"/>
+          <circle cx="405" cy="210" r="3" fill="#e0c47a" opacity="0.5" transform="rotate(50 210 210)"/>
+        </g>
+        <g class="orbit3">
+          <ellipse cx="210" cy="210" rx="170" ry="28" fill="none" stroke="#c9a84c" stroke-width="0.3" stroke-opacity="0.12" transform="rotate(15 210 210)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-strip">
+  <div class="ticker-inner">
+    <span class="ticker-item">Marketing Support <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Business Development <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">App Development <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Prototype → PMF <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Japan & North America <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">ToC & ToB <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Sales Support <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">マーケティング支援 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">事業開発支援 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">アプリ開発 <span class="ticker-sep">✦</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">Marketing Support <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Business Development <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">App Development <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Prototype → PMF <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Japan & North America <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">ToC & ToB <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Sales Support <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">マーケティング支援 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">事業開発支援 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">アプリ開発 <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">Services</div>
+      <h2 class="section-title">事業を動かす、<br>3つの専門領域</h2>
+    </div>
+    <p style="font-family:'Noto Serif JP',serif;font-size:0.85rem;line-height:1.9;color:var(--white-dim);max-width:340px;text-align:right;">
+      toC・toB問わず、事業フェーズに合わせた<br>最適なサービスを提供します。
+    </p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 36L18 22L26 30L34 18L42 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="42" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+        <circle cx="6" cy="36" r="3" fill="currentColor"/>
+        <path d="M14 42L34 8" stroke="currentColor" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+      </svg>
+      <h3 class="service-name">マーケティング<br>支援</h3>
+      <p class="service-desc">
+        市場分析から施策立案、実行支援まで。データドリブンなアプローチで、国内外の顧客獲得を最大化します。協力会社ネットワークを活用した営業支援も対応。
+      </p>
+      <div class="service-tags">
+        <span class="tag">Market Analysis</span>
+        <span class="tag">Growth Strategy</span>
+        <span class="tag">Sales Support</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+        <rect x="26" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+        <rect x="4" y="26" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+        <rect x="26" y="26" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 13h22M13 13v22" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.4" stroke-linecap="round"/>
+      </svg>
+      <h3 class="service-name">事業開発<br>支援</h3>
+      <p class="service-desc">
+        新規事業の企画構想からPMFの検証まで、事業の全工程を伴走支援。toC・toB両方の事業モデルに対応し、グローバル展開のロードマップも設計します。
+      </p>
+      <div class="service-tags">
+        <span class="tag">Prototype</span>
+        <span class="tag">PMF Support</span>
+        <span class="tag">Global Expansion</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="4" width="28" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 10h8M24 38v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17 20l3 3-3 3M27 26l4-3-4-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3 class="service-name">アプリ<br>開発事業</h3>
+      <p class="service-desc">
+        モバイルアプリの企画・設計・開発・ストア申請まで一貫対応。UXプロトタイプから本格実装まで、スピード感を持って市場投入を支援します。
+      </p>
+      <div class="service-tags">
+        <span class="tag">iOS / Android</span>
+        <span class="tag">UX Design</span>
+        <span class="tag">App Store</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY: Prototype → PMF -->
+<section id="journey">
+  <div class="journey-visual">
+    <div class="journey-line"></div>
+    <div class="journey-node">
+      <div class="node-dot active"></div>
+      <div class="node-label">
+        <div class="node-step">アイデア</div>
+        <div class="node-en">Ideation</div>
+      </div>
+    </div>
+    <div class="journey-node">
+      <div class="node-dot active"></div>
+      <div class="node-label-left">
+        <div class="node-step">プロトタイプ</div>
+        <div class="node-en">Prototype</div>
+      </div>
+    </div>
+    <div class="journey-node">
+      <div class="node-dot active"></div>
+      <div class="node-label">
+        <div class="node-step">市場検証</div>
+        <div class="node-en">Market Validation</div>
+      </div>
+    </div>
+    <div class="journey-node">
+      <div class="node-dot"></div>
+      <div class="node-label-left">
+        <div class="node-step" style="color:var(--gold);">PMF達成</div>
+        <div class="node-en">Product–Market Fit</div>
+      </div>
+    </div>
+    <div class="journey-node">
+      <div class="node-dot"></div>
+      <div class="node-label">
+        <div class="node-step">スケール</div>
+        <div class="node-en">Scale & Growth</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="section-label">Our Approach</div>
+    <h2 class="section-title">プロトタイプから<br>PMFまで、<br>全行程で伴走</h2>
+    <p style="font-family:'Noto Serif JP',serif;font-size:0.9rem;line-height:2.1;color:var(--white-dim);margin-top:32px;max-width:460px;">
+      事業開発において最も難しいのは、アイデアを実際の市場で検証し、顧客に刺さるPMFを見つけるプロセスです。GMForceは、その全工程に伴走するパートナーとして、仮説立案から実行、検証、改善のサイクルを高速化します。
+    </p>
+    <div class="about-values" style="margin-top:48px;">
+      <div class="value-item">
+        <div class="value-num">toC</div>
+        <div class="value-content">
+          <h4>消費者向け事業支援</h4>
+          <p>エンドユーザーの課題に直結するサービス・アプリの企画開発。UXリサーチから市場投入まで一貫支援。</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">toB</div>
+        <div class="value-content">
+          <h4>法人向け事業支援</h4>
+          <p>企業の課題解決に特化したソリューション開発と、営業チャネル構築・パートナー企業との連携支援。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section id="global">
+  <div class="section-label" style="justify-content:center;">Global Reach</div>
+  <h2 class="section-title reveal" style="margin-bottom:16px;">日本と北米、<br>両市場でのグローバル展開</h2>
+  <p class="reveal" style="font-family:'Noto Serif JP',serif;font-size:0.88rem;color:var(--white-dim);margin-top:16px;line-height:2;">
+    越境EC事業で培った国際感覚と現地ネットワークで、日本発の事業を世界へ。
+  </p>
+
+  <div class="global-map-container reveal">
+    <svg class="world-map-svg" viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg">
+      <rect width="900" height="450" fill="transparent"/>
+      <!-- Simplified world map paths -->
+      <!-- North America -->
+      <path d="M60 80 L200 70 L240 90 L250 130 L230 160 L210 180 L190 200 L170 220 L155 240 L140 230 L120 240 L100 220 L90 200 L70 190 L55 170 L50 140 Z" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="1" stroke-opacity="0.4"/>
+      <!-- Mexico/Central America -->
+      <path d="M155 240 L175 260 L165 280 L145 270 L135 255 Z" fill="rgba(201,168,76,0.08)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.3"/>
+      <!-- South America -->
+      <path d="M160 290 L210 280 L235 310 L240 360 L220 400 L195 415 L170 410 L150 380 L140 340 L145 300 Z" fill="rgba(201,168,76,0.07)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.25"/>
+      <!-- Europe -->
+      <path d="M380 70 L440 65 L460 80 L455 110 L435 120 L415 115 L390 100 Z" fill="rgba(201,168,76,0.09)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.3"/>
+      <!-- Africa -->
+      <path d="M390 130 L445 125 L470 150 L475 210 L460 280 L430 310 L400 305 L375 280 L365 230 L370 170 L380 140 Z" fill="rgba(201,168,76,0.07)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.25"/>
+      <!-- Russia/Asia -->
+      <path d="M470 50 L640 40 L700 60 L720 90 L700 110 L680 105 L640 100 L600 95 L550 90 L510 85 L480 80 Z" fill="rgba(201,168,76,0.08)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.25"/>
+      <!-- Middle East -->
+      <path d="M480 130 L540 125 L560 150 L545 175 L510 180 L485 165 Z" fill="rgba(201,168,76,0.07)" stroke="#c9a84c" stroke-width="0.7" stroke-opacity="0.25"/>
+      <!-- India -->
+      <path d="M560 160 L610 155 L625 190 L620 230 L600 250 L575 240 L555 210 L550 180 Z" fill="rgba(201,168,76,0.08)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.25"/>
+      <!-- Southeast Asia -->
+      <path d="M640 160 L690 150 L710 180 L700 210 L675 215 L650 200 L635 180 Z" fill="rgba(201,168,76,0.07)" stroke="#c9a84c" stroke-width="0.7" stroke-opacity="0.25"/>
+      <!-- China -->
+      <path d="M630 90 L720 85 L750 110 L745 145 L710 155 L670 150 L640 130 L625 110 Z" fill="rgba(201,168,76,0.09)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.3"/>
+      <!-- Australia -->
+      <path d="M680 280 L770 270 L800 300 L795 350 L760 370 L720 365 L690 340 L675 310 Z" fill="rgba(201,168,76,0.07)" stroke="#c9a84c" stroke-width="0.8" stroke-opacity="0.25"/>
+
+      <!-- Japan highlight -->
+      <path d="M756 108 L768 105 L775 118 L770 130 L758 128 L750 116 Z" fill="rgba(201,168,76,0.4)" stroke="#c9a84c" stroke-width="1.5" stroke-opacity="0.9"/>
+      <circle cx="763" cy="117" r="6" fill="#c9a84c" opacity="0.9"/>
+      <circle cx="763" cy="117" r="14" fill="none" stroke="#c9a84c" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="773" y="112" font-family="Syne" font-size="11" font-weight="700" fill="#c9a84c" letter-spacing="1.5">TOKYO</text>
+
+      <!-- North America highlight -->
+      <circle cx="130" cy="155" r="8" fill="#e0c47a" opacity="0.9"/>
+      <circle cx="130" cy="155" r="18" fill="none" stroke="#e0c47a" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="148" y="151" font-family="Syne" font-size="10" font-weight="700" fill="#e0c47a" letter-spacing="1.2">N.AMERICA</text>
+
+      <!-- Connection line -->
+      <path d="M 763 117 Q 447 30 130 155" fill="none" stroke="#c9a84c" stroke-width="1.2" stroke-opacity="0.45" stroke-dasharray="8 5"/>
+
+      <!-- Ocean label -->
+      <text x="430" y="200" font-family="Syne" font-size="9" fill="rgba(201,168,76,0.2)" letter-spacing="4" text-anchor="middle">PACIFIC OCEAN</text>
+    </svg>
+  </div>
+
+  <div class="region-cards reveal">
+    <div class="region-card">
+      <div class="region-flag">🇯🇵</div>
+      <div class="region-name">Japan Market</div>
+      <div class="region-desc">東京都荒川区を拠点に、国内全域の企業・スタートアップの事業成長を支援。協力会社ネットワークも活用。</div>
+    </div>
+    <div class="region-card">
+      <div class="region-flag">🇺🇸</div>
+      <div class="region-name">North America</div>
+      <div class="region-desc">北米市場への進出支援、現地ユーザー獲得戦略、越境サービスの設計まで対応。越境事業の実績を活かします。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">About</div>
+    <h2 class="section-title">越境の経験が、<br>GMForceの<br>DNA</h2>
+    <div class="about-history">
+      <div class="history-item">
+        <div class="history-year">ORIGIN</div>
+        <div class="history-text">
+          <strong>Otsukai株式会社</strong>として創業。日本と海外をつなぐ<strong>越境CtoC事業</strong>を運営し、グローバルユーザー間の商取引プラットフォームを開拓。国際的なサービス設計と事業運営の実績を積む。
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-year">TRANSITION</div>
+        <div class="history-text">
+          越境EC事業の<strong>バイアウト</strong>を経て、蓄積した知見とネットワークを武器に新たなフェーズへ。事業を「作る」から「育てる」「広げる」へと進化。
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-year">NOW</div>
+        <div class="history-text">
+          <strong>GMForce株式会社</strong>として再始動。マーケティング・事業開発・アプリ開発の3領域で、次の事業成長を目指すパートナー企業を支援中。東京都荒川区。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div style="background:var(--ink-light);padding:48px;border-left:2px solid var(--gold);">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;line-height:1.6;color:var(--white);">
+        "越境事業で培ったグローバルな視点と、<br>
+        <em style="color:var(--gold);font-style:italic;">バイアウトまでの事業構築経験</em>が、<br>
+        私たちの最大の強みです。"
+      </p>
+      <p style="font-size:0.72rem;letter-spacing:0.2em;color:var(--white-dim);margin-top:28px;text-transform:uppercase;">
+        — GMForce株式会社
+      </p>
+    </div>
+    <div class="about-values" style="margin-top:0;">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div class="value-content">
+          <h4>実績ある越境経験</h4>
+          <p>Otsukai時代から築いた日米ネットワークと越境事業のノウハウを、貴社の成長戦略に活用します。</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div class="value-content">
+          <h4>協力会社との連携力</h4>
+          <p>各分野の専門パートナーとのネットワークを持ち、単独では難しい営業支援や実行体制を構築します。</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div class="value-content">
+          <h4>事業全体を見るプロ目線</h4>
+          <p>作って終わりではなく、PMFまでの道筋を共に考え、実行するパートナーシップを大切にします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label" style="justify-content:center;">Contact</div>
+    <h2 class="section-title">事業の次の一手を、<br>一緒に考えましょう</h2>
+    <p style="font-family:'Noto Serif JP',serif;font-size:0.88rem;color:var(--white-dim);margin-top:24px;line-height:2;">
+      マーケティング、事業開発、アプリ開発—<br>
+      どのフェーズのご相談でもお気軽にどうぞ。
+    </p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-label">Company</div>
+        <div class="contact-val">GMForce株式会社</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Representative</div>
+        <div class="contact-val">代表取締役　岡村哲也</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Coverage</div>
+        <div class="contact-val">日本国内 / 北米</div>
+      </div>
+    </div>
+    <div class="contact-cta-wrap">
+      <a href="#contact-form" class="btn-primary" style="font-size:0.82rem;">お問い合わせフォームへ ↓</a>
+    </div>
+  </div>
+
+  <!-- Embedded Google Form -->
+  <div id="contact-form" style="margin-top:72px;max-width:760px;margin-left:auto;margin-right:auto;">
+    <div style="border:1px solid rgba(201,168,76,0.25);overflow:hidden;background:var(--ink-light);">
+      <div style="padding:20px 32px;border-bottom:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;gap:12px;">
+        <span style="font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);">Contact Form</span>
+        <span style="flex:1;height:1px;background:rgba(201,168,76,0.2);"></span>
+      </div>
+      <iframe
+        src="https://forms.gle/pkBpdcfYGBcSzDhp8"
+        width="100%"
+        height="680"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        style="display:block;background:transparent;"
+        loading="lazy"
+      >読み込み中…</iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GM<span>Force</span> 株式会社</div>
+  <p class="footer-copy">© 2025 GMForce Inc. All rights reserved.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animate() {
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animate);
+  })();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 3) * 0.1 + 's';
+        
